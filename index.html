@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Month and Year</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #d29aff, #fad0c4, #fbc2eb, #eca6ee);
+            background-size: 400% 400%;
+            animation: gradientMove 10s ease infinite;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        #MyClockDisplay {
+            color: white;
+            font-size: 80px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px 60px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px lightgreen;
+            text-align: center;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 15px cyan, 2px 2px 25px yellow;
+        }
+    </style>
+</head>
+
+<body onload="showTime()">
+    <div id="MyClockDisplay"></div>
+
+    <script>
+        function showTime() {
+            const now = new Date();
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const monthName = months[now.getMonth()];
+            const year = now.getFullYear();
+            document.getElementById('MyClockDisplay').innerHTML = `${monthName} ${year}`;
+            setTimeout(showTime, 60 * 1000);
+        }
+
+        if (document.readyState === 'complete') showTime();
+    </script>
+</body>
+
+</html>
